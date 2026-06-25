@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-        content="ATHENA: Accelerated Multi-Task Heterogeneous Influence Functions for Robot Data Curation">
-  <meta name="keywords" content="Robot Policy Learning, Vision-Language-Action, Diffusion">
+        content="HyTraj: A Closed-Loop End-to-End Autonomous Driving Framework Unifying Autoregressive and Non-Autoregressive Planning">
+  <meta name="keywords" content="Autonomous Driving, End-to-End, Trajectory Planning, CARLA">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ATHENA: Accelerated Multi-Task Heterogeneous Influence Functions for Robot Data Curation</title>
+  <title>HyTraj: A Closed-Loop End-to-End Autonomous Driving Framework</title>
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Diffusion Transformer Policy: Scaling Diffusion Transformer for Generalist Vision-Language-Action Learning">
-  <meta name="twitter:description" content="Diffusion Transformer Policy: Scaling Diffusion Transformer for Generalist Vision-Language-Action Learning">
+  <meta name="twitter:title" content="HyTraj: A Closed-Loop End-to-End Autonomous Driving Framework">
+  <meta name="twitter:description" content="A hybrid-trajectory end-to-end autonomous driving framework combining autoregressive and non-autoregressive planning.">
 
   <link rel="stylesheet" href="styles.css">
-  
+
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,12 +37,44 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="">
+  <link rel="icon" href="./static/images/favicon.svg">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="./static/js/fontawesome.all.min.js"></script>
   <script src="./static/js/bulma-carousel.min.js"></script>
   <script src="./static/js/bulma-slider.min.js"></script>
   <script src="./static/js/index.js"></script>
+  <style>
+    .results-table {
+      font-size: 0.85rem;
+    }
+    .results-table th,
+    .results-table td {
+      text-align: center;
+      vertical-align: middle;
+    }
+    .results-table .highlight {
+      background-color: #e8e8e8;
+      font-weight: 600;
+    }
+    .results-table .ours {
+      font-weight: 600;
+    }
+    .figure-caption {
+      margin-top: 1rem;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.65;
+      width: 88%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .method-figure {
+      display: block;
+      width: 88%;
+      height: auto;
+      margin: 0 auto;
+    }
+  </style>
 </head>
 <body>
 
@@ -62,38 +94,29 @@
       </span>
       </a>
     </div>
-
   </div>
 </nav>
-
-
-
 
 <section class="hero">
   <div class="hero-body" style="padding-bottom: 1.5rem;">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">ATHENA: Accelerated Multi-Task Heterogeneous Influence Functions<br>for Robot Data Curation</h1>
-          
+          <h1 class="title is-1 publication-title">HyTraj: A Closed-Loop End-to-End Autonomous Driving Framework<br>Unifying Autoregressive and Non-Autoregressive Planning</h1>
+
           <div class="is-size-5 publication-authors">
             <span class="author-block">Tao Xu<sup>1,2</sup>,</span>
-            <span class="author-block">Jiaxin Wang<sup>2,3</sup>,</span>
-            <span class="author-block">Runhao Zhang<sup>2</sup>,</span>
-            <span class="author-block">Jiayi Guan<sup>1</sup>,</span>
-            <span class="author-block">Xianchao Zeng<sup>2</sup>,</span>
-            <span class="author-block">Weixi Song<sup>2</sup>,</span>
-            <span class="author-block">Xinyu Zhou<sup>2</sup>,</span>
-            <span class="author-block">Zhetao Chen<sup>2</sup>,</span>
             <span class="author-block">Guang Chen<sup>1,2</sup>,</span>
-            <span class="author-block">Yong-Lu Li<sup>2,4,&dagger;</sup></span>
+            <span class="author-block">Lulu Zhou<sup>4</sup>,</span>
+            <span class="author-block">Zufeng Zhang<sup>3</sup>,</span>
+            <span class="author-block">Weike Lu<sup>4,&dagger;</sup></span>
           </div>
 
           <div class="is-size-5 publication-authors" style="margin-top: 15px;">
             <span class="author-block"><sup>1</sup>Tongji University,</span>
             <span class="author-block"><sup>2</sup>Shanghai Innovation Institute,</span>
-            <span class="author-block"><sup>3</sup>Xi'an Jiaotong University,</span>
-            <span class="author-block"><sup>4</sup>Shanghai Jiao Tong University</span>
+            <span class="author-block"><sup>3</sup>Suzhou Automotive Research Institute, Tsinghua University,</span>
+            <span class="author-block"><sup>4</sup>School of Rail Transportation, Soochow University</span>
           </div>
 
           <div class="is-size-7 publication-authors" style="margin-top: 10px;">
@@ -102,33 +125,14 @@
 
           <div class="column has-text-centered">
             <span class="link-block">
-
-              <a href="Athena.pdf" class="external-link button is-normal is-rounded is-dark">
+              <a href="HyTraj.pdf" class="external-link button is-normal is-rounded is-dark">
                 <span class="icon">
-                    <svg class="svg-inline--fa fa-file-pdf fa-w-12" aria-hidden="true" focusable="false" data-prefix="fas" data-icon="file-pdf" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" data-fa-i2svg=""><path fill="currentColor" d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"></path></svg><!-- <i class="fas fa-file-pdf"></i> Font Awesome fontawesome.com -->
+                    <i class="fas fa-file-pdf"></i>
                 </span>
                 <span>Paper</span>
               </a>
             </span>
-
-            <span class="link-block">
-
-              <a href="https://arxiv.org/abs/2606.16208" class="external-link button is-normal is-rounded is-dark">
-
-                <span>arXiv</span>
-              </a>
-            </span>
-
-              <span class="link-block">
-                <a href="./"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-github"></i>
-                  </span>
-                  <span>Code</span>
-                  </a>
-              </span>
-            </div>
+          </div>
 
         </div>
       </div>
@@ -139,206 +143,125 @@
 <section class="section teaser">
   <div class="container is-max-desktop">
     <figure class="teaser-figure">
-      <img class="teaser-image" alt="ATHENA pipeline overview" src="./static/images/figure1_athena.png">
+      <img class="teaser-image" alt="HyTraj framework overview" src="./static/images/overview1.png">
       <figcaption class="content teaser-caption">
-        <strong>ATHENA pipeline.</strong> Training dataset and closed-loop rollouts from VLA evaluation are fed into an efficient multitask influence computation module to score and rank demonstration importance, guiding high-quality data curation for VLA fine-tuning.
+        <strong>Overview of the HyTraj algorithm framework.</strong> After feature extraction by the perception encoder, two decoding branches generate trajectories. At the implicit level, the NAR branch guides the AR branch through feature interactions. At the explicit level, their output trajectories are fused in a scenario-aware strategy. This hybrid design integrates the strengths of both branches and can be flexibly applied to Large Language Model–based autonomous driving systems.
       </figcaption>
     </figure>
   </div>
 </section>
 
-
-
-
-
 <section class="section">
   <div class="container is-max-desktop">
-    <!-- Abstract. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>In robot imitation learning, influence functions provide a principled approach to quantify each demonstration's effect on robot task outcomes, yet scaling them to billion-parameter Vision-Language-Action (VLA) models is limited by computational and multitask bottlenecks. To this end, we propose ATHENA, an influence function framework tailored for multitask VLA data curation at billion-parameter scale. Concretely, it leverages the Kronecker structure of linear-layer gradients to reduce projection cost, and approximates dense Hessian inversion with a rank-$r$ Random Truncated Approximation, achieving about a 313.4x speedup in influence computation. Furthermore, ATHENA formulates global and local interactive influence to balance data curation across 50 jointly trained tasks. Extensive evaluations on RoboTwin 2.0 and real-robot deployment, covering 9.34 and 6.90 hours of demonstrations, respectively, show that ATHENA matches or exceeds full-data joint fine-tuning using only 50% of demonstrations in simulation and 66.7% of data across six real-robot tasks. Overall, ATHENA demonstrates its effectiveness for data curation in billion-parameter multitask VLA fine-tuning.
+        <div class="content has-text-justified">
+          <p>Current end-to-end autonomous driving solutions primarily use trajectory regression as the output, which can be categorized into autoregressive and non-autoregressive methods. Autoregressive methods are effective in handling interactive scenarios, and non-autoregressive methods excel at capturing temporal features and managing turns. However, previous work has seldom explored the impact of these approaches on closed-loop performance from a planning perspective. To harness both strengths, we propose a hybrid-trajectory end-to-end autonomous driving framework combining autoregressive and non-autoregressive models. Benefiting from a planning-oriented design, the proposed framework achieves outstanding driving performance on closed-loop benchmarks using only a small-scale training dataset and visual inputs, with the highest driving score reaching 91.59 points. Furthermore, the framework demonstrates flexible applicability to Large Language Model-based autonomous driving systems without compromising inference efficiency. Compared to the single-branch baseline, the hybrid framework achieves an improvement of 31.80 points.</p>
         </div>
       </div>
     </div>
-    <!--/ Abstract. -->
-
-    
-    <!-- Paper video. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Video</h2>
-        <video id="dollyzoom" autoplay controls muted loop playsinline height="100%">
-          <source src="./static/videos/athna20260622-160923.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div>
-    <!--/ Paper video. -->
+  </div>
+</section>
 
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Real Robot ALOHA Demonstration</h2>
-    <p class="content has-text-centered">
-      We evaluate ATHENA on six real-robot ALOHA tasks spanning three different difficulty levels. The videos below compare the performance of ATHENA, Oracle, and the Full-Data baseline. The percentages in parentheses indicate the proportion of demonstration data retained for fine-tuning. Notably, both ATHENA and Oracle use exactly 66.7% of the original data.
-    </p>
-
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 1: Pick Fruits (simple)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/a1.mp4" type="video/mp4">
-        </video>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <figure>
+          <img class="method-figure" alt="Implicit feature fusion of AR/NAR branches" src="./static/images/GRU.png">
+          <figcaption class="content figure-caption">
+            <strong>Implicit feature fusion of AR/NAR branches.</strong>
+          </figcaption>
+        </figure>
+        <figure style="margin-top: 2.5rem;">
+          <img class="method-figure" alt="Explicit trajectory fusion of AR/NAR branches" src="./static/images/dualtraj.png">
+          <figcaption class="content figure-caption">
+            <strong>Explicit trajectory fusion of AR/NAR branches.</strong>
+          </figcaption>
+        </figure>
       </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/a2.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/a3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 2: Wipe Board (simple)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/b1.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/b2.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/b3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 3: Stack Bowls (medium)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/c1.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/c3.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/c2.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 4: Box Return (medium)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/d1.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/d2.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/d3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 5: Seal Stamping (challenging)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/e1.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/e2.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/e3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
-    <h3 class="title is-4 has-text-centered" style="margin-top: 2rem;">Task 6: Shelf Retrieval (challenging)</h3>
-    <div class="columns is-centered">
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Athena (Ours, 66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/f1.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">ORACLE (66.7% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/f2.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="column is-one-third has-text-centered">
-        <h4 class="title is-5">Full-data (100% data)</h4>
-        <video autoplay controls muted loop playsinline width="100%">
-          <source src="./static/videos/real_robot/f3.mp4" type="video/mp4">
-        </video>
-      </div>
-    </div><hr>
-
+    </div>
   </div>
 </section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <p class="content has-text-centered" style="margin-bottom: 1rem;">
+          <strong>Town05 Long Benchmark</strong>
+        </p>
+        <div class="table-container">
+          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Lidar</th>
+                <th>Training Data Size</th>
+                <th>Driving Score &uarr;</th>
+                <th>Route Completion &uarr;</th>
+                <th>Infraction Score &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>ST-P3</td><td>&cross;</td><td>#</td><td>11.45</td><td>83.15</td><td>0.14</td></tr>
+              <tr><td>Transfuser</td><td>&check;</td><td>228K</td><td>31.00</td><td>47.50</td><td class="highlight">0.77</td></tr>
+              <tr><td>TCP</td><td>&cross;</td><td>189K</td><td>57.2</td><td>80.4</td><td>0.73</td></tr>
+              <tr><td>VAD</td><td>&cross;</td><td>228K</td><td>30.31</td><td>75.20</td><td>0.40</td></tr>
+              <tr><td>TAT-CT</td><td>&check;</td><td>160K</td><td>11.31</td><td>69.08</td><td>0.29</td></tr>
+              <tr><td>LMDrive</td><td>&cross;</td><td>#</td><td>14.37</td><td>24.49</td><td>0.70</td></tr>
+              <tr><td>DriveAdapter</td><td>&check;</td><td>189K</td><td>61.70</td><td>92.30</td><td>0.69</td></tr>
+              <tr><td>ReasonNet*</td><td>&check;</td><td>2M</td><td class="highlight">73.20</td><td>95.90</td><td>0.76</td></tr>
+              <tr><td>MILE*</td><td>&cross;</td><td>2.9M</td><td>61.10</td><td>97.40</td><td>0.63</td></tr>
+              <tr class="ours"><td>HyTraj [Ours]</td><td>&cross;</td><td>189K</td><td>67.31</td><td class="highlight">99.93</td><td>0.67</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="content has-text-centered is-size-7" style="margin-top: 0.5rem;">
+          * Indicates the use of a large-scale training dataset.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 3rem;">
+      <div class="column is-three-quarters">
+        <p class="content has-text-centered" style="margin-bottom: 1rem;">
+          <strong>Ablation Study of HyTraj</strong>
+        </p>
+        <div class="table-container">
+          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Trajectory Branch</th>
+                <th>DS &uarr;</th>
+                <th>RC &uarr;</th>
+                <th>IS &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>GRU</td><td>74.21</td><td>84.20</td><td>0.88</td></tr>
+              <tr><td>2</td><td>Trans</td><td>85.37</td><td>94.86</td><td>0.90</td></tr>
+              <tr><td>3</td><td>GRU (MTL, early)</td><td>46.89</td><td>59.35</td><td>0.79</td></tr>
+              <tr><td>4</td><td>Trans (MTL, early)</td><td>82.76</td><td>95.13</td><td>0.87</td></tr>
+              <tr><td>5</td><td>GRU (MTL, late)</td><td>80.58</td><td>90.33</td><td>0.88</td></tr>
+              <tr><td>6</td><td>Trans (MTL, late)</td><td>88.56</td><td>97.11</td><td>0.90</td></tr>
+              <tr><td>7</td><td>HyTraj (MTL, early)</td><td>51.26</td><td>64.08</td><td>0.82</td></tr>
+              <tr class="ours"><td>8</td><td>HyTraj (MTL, late)</td><td class="highlight">91.59</td><td class="highlight">98.21</td><td class="highlight">0.93</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="footer">
   <div class="container">
-   
     <div class="columns is-centered">
       <div class="column is-8">
         <div class="content">

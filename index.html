@@ -47,6 +47,9 @@
     .results-table {
       font-size: 0.85rem;
     }
+    .langauto-table {
+      font-size: 0.75rem;
+    }
     .results-table th,
     .results-table td {
       text-align: center;
@@ -193,6 +196,43 @@
     <div class="columns is-centered">
       <div class="column is-full">
         <p class="content has-text-centered" style="margin-bottom: 1rem;">
+          <strong>Town05 Short Benchmark</strong>
+        </p>
+        <div class="table-container">
+          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Lidar</th>
+                <th>Training Data Size</th>
+                <th>Driving Score &uarr;</th>
+                <th>Route Completion &uarr;</th>
+                <th>Infraction Score &uarr;</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>ST-P3</td><td>&cross;</td><td>#</td><td>55.14</td><td>86.74</td><td>0.64</td></tr>
+              <tr><td>Transfuser</td><td>&check;</td><td>228K</td><td>54.52</td><td>78.41</td><td>0.70</td></tr>
+              <tr><td>TCP</td><td>&cross;</td><td>189K</td><td>82.86</td><td>91.32</td><td>0.90</td></tr>
+              <tr><td>VAD</td><td>&cross;</td><td>228K</td><td>64.29</td><td>87.26</td><td>0.52</td></tr>
+              <tr><td>TAT-CT</td><td>&check;</td><td>160K</td><td>48.21</td><td>92.53</td><td>0.53</td></tr>
+              <tr><td>LMDrive</td><td>&cross;</td><td>#</td><td>42.19</td><td>48.28</td><td>0.83</td></tr>
+              <tr><td>FASIONAD</td><td>&cross;</td><td>#</td><td>64.83</td><td>89.04</td><td>0.73</td></tr>
+              <tr><td>VADV2*</td><td>&cross;</td><td>3M</td><td>89.70</td><td>93.00</td><td class="highlight">0.96</td></tr>
+              <tr><td>UDMC</td><td>&check;</td><td>#</td><td>76.50</td><td>85.70</td><td>0.89</td></tr>
+              <tr class="ours"><td>HyTraj [Ours]</td><td>&cross;</td><td>189K</td><td class="highlight">91.59</td><td class="highlight">98.21</td><td>0.93</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="content has-text-centered is-size-7" style="margin-top: 0.5rem;">
+          * Indicates the use of a large-scale training dataset.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 3rem;">
+      <div class="column is-full">
+        <p class="content has-text-centered" style="margin-bottom: 1rem;">
           <strong>Town05 Long Benchmark</strong>
         </p>
         <div class="table-container">
@@ -221,37 +261,72 @@
             </tbody>
           </table>
         </div>
-        <p class="content has-text-centered is-size-7" style="margin-top: 0.5rem;">
-          * Indicates the use of a large-scale training dataset.
-        </p>
       </div>
     </div>
 
     <div class="columns is-centered" style="margin-top: 3rem;">
-      <div class="column is-three-quarters">
+      <div class="column is-full">
         <p class="content has-text-centered" style="margin-bottom: 1rem;">
-          <strong>Ablation Study of HyTraj</strong>
+          <strong>LangAuto Benchmark with Inference Time (FPS)</strong>
         </p>
         <div class="table-container">
-          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results-table">
+          <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth results-table langauto-table">
             <thead>
               <tr>
-                <th>No.</th>
-                <th>Trajectory Branch</th>
+                <th rowspan="2">Method</th>
+                <th colspan="3">LangAuto Long</th>
+                <th colspan="3">LangAuto Short</th>
+                <th colspan="3">LangAuto Tiny</th>
+                <th rowspan="2">FPS &uarr;</th>
+              </tr>
+              <tr>
+                <th>DS &uarr;</th>
+                <th>RC &uarr;</th>
+                <th>IS &uarr;</th>
+                <th>DS &uarr;</th>
+                <th>RC &uarr;</th>
+                <th>IS &uarr;</th>
                 <th>DS &uarr;</th>
                 <th>RC &uarr;</th>
                 <th>IS &uarr;</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>GRU</td><td>74.21</td><td>84.20</td><td>0.88</td></tr>
-              <tr><td>2</td><td>Trans</td><td>85.37</td><td>94.86</td><td>0.90</td></tr>
-              <tr><td>3</td><td>GRU (MTL, early)</td><td>46.89</td><td>59.35</td><td>0.79</td></tr>
-              <tr><td>4</td><td>Trans (MTL, early)</td><td>82.76</td><td>95.13</td><td>0.87</td></tr>
-              <tr><td>5</td><td>GRU (MTL, late)</td><td>80.58</td><td>90.33</td><td>0.88</td></tr>
-              <tr><td>6</td><td>Trans (MTL, late)</td><td>88.56</td><td>97.11</td><td>0.90</td></tr>
-              <tr><td>7</td><td>HyTraj (MTL, early)</td><td>51.26</td><td>64.08</td><td>0.82</td></tr>
-              <tr class="ours"><td>8</td><td>HyTraj (MTL, late)</td><td class="highlight">91.59</td><td class="highlight">98.21</td><td class="highlight">0.93</td></tr>
+              <tr>
+                <td>AD-H</td>
+                <td>44.00</td><td>53.20</td><td>0.83</td>
+                <td>56.10</td><td>68.00</td><td>0.78</td>
+                <td>77.50</td><td>85.10</td><td class="highlight">0.91</td>
+                <td>#</td>
+              </tr>
+              <tr>
+                <td>LMDrive</td>
+                <td>36.20</td><td>46.50</td><td>0.81</td>
+                <td>50.60</td><td>60.00</td><td>0.84</td>
+                <td>66.50</td><td>77.90</td><td>0.85</td>
+                <td>6.67</td>
+              </tr>
+              <tr>
+                <td>DSDrive</td>
+                <td>29.57</td><td>39.31</td><td>0.77</td>
+                <td>62.05</td><td>76.18</td><td>0.81</td>
+                <td>60.67</td><td>72.51</td><td>0.84</td>
+                <td>#</td>
+              </tr>
+              <tr>
+                <td>BEVDriver</td>
+                <td>48.90</td><td>59.70</td><td>0.82</td>
+                <td>66.70</td><td>77.80</td><td>0.87</td>
+                <td>70.20</td><td>81.30</td><td>0.87</td>
+                <td>7.83</td>
+              </tr>
+              <tr class="ours">
+                <td>HyTraj-LLM [Ours]</td>
+                <td class="highlight">59.50</td><td class="highlight">70.79</td><td class="highlight">0.84</td>
+                <td class="highlight">78.46</td><td class="highlight">84.37</td><td class="highlight">0.93</td>
+                <td class="highlight">81.06</td><td class="highlight">91.08</td><td>0.89</td>
+                <td>7.14</td>
+              </tr>
             </tbody>
           </table>
         </div>
